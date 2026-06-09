@@ -1,0 +1,35 @@
+# Public template.
+#
+# IMPORTANT:
+# - This patch is firmware-version-specific.
+# - Every Find/Replace pair must have exactly the same byte length.
+# - example.com is a reserved documentation domain; replace it before use.
+
+connectivity_urls:
+  - Enabled: yes
+  - Description: "Redirect connectivity and upgrade URLs to a self-hosted compatibility service"
+  - PatchGroup: connectivity
+
+  - FindReplaceString:
+      Find:    "http://www.kobo.com/buildinfo.xml"
+      Replace: "http://e.example.com/buildinf.xml"
+
+  - FindReplaceString:
+      Find:    "http://api.ereaderupgrade.com"
+      Replace: "http://eeeeeeeeee.example.com"
+
+  - FindReplaceString:
+      Find:    "http://api.ereaderupgrades.com"
+      Replace: "http://eeeeeeeeeee.example.com"
+
+  - FindReplaceString:
+      Find:    "https://api.ereaderupgrade.com"
+      Replace: "https://eeeeeeeeee.example.com"
+
+  - FindReplaceString:
+      Find:    "https://api.ereaderupgrades.com"
+      Replace: "https://eeeeeeeeeee.example.com"
+
+  - FindReplaceString:
+      Find:    "https://api.kobobooks.com/1.0/UpgradeCheck/%1/%2/%3/%4/%5"
+      Replace: "https://e.example.com/00001.0/UpgradeCheck/%1/%2/%3/%4/%5"
