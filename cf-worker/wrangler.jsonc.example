@@ -1,0 +1,13 @@
+{
+  "name": "kobo-compat-worker",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-01-01",
+  // Replace these examples with hostnames in a Cloudflare zone you manage.
+  // "routes": [
+  //   { "pattern": "kb.malpha.cc", "custom_domain": true },
+  //   { "pattern": "koboapi.malpha.cc", "custom_domain": true },
+  //   { "pattern": "kobo-upgrade.malpha.cc", "custom_domain": true },
+  //   { "pattern": "kobo-upgrades.malpha.cc", "custom_domain": true }
+  // ],
+  "workers_dev": false
+}

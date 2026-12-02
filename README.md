@@ -623,13 +623,15 @@ curl --compressed -i \
 ├── libnickel.so.1.0.0.yaml
 ├── nginx_komga.conf
 ├── nginx_kobo.conf
-└── nginx_kobo_locations.inc
+├── nginx_kobo_locations.inc
+└── cf-worker/
 ```
 
 - `libnickel.so.1.0.0.yaml`：固件写死 URL 的等长替换模板；
 - `nginx_komga.conf`：Komga 反向代理及初始化响应 URL 改写；
 - `nginx_kobo.conf`：HTTP/HTTPS 虚拟主机；
 - `nginx_kobo_locations.inc`：Kobo 兼容接口的最小响应。
+- [`cf-worker/`](cf-worker/README.md) 包含 Cloudflare Worker、部署配置示例、等长固件补丁模板和测试。
 
 ## 12. 适用范围
 
@@ -646,3 +648,32 @@ curl --compressed -i \
 
 发布或复用时，建议把“已在某一具体环境验证”与“对所有 Kobo 固件都适用”明确
 区分开来。
+
+## 13. Cloudflare Workers 托管方式与 `malpha.cc` 公共兼容域名
+
+> [!CAUTION]
+> `malpha.cc` 补丁模板和 Cloudflare Worker 端点处于实验阶段。修改固件二进制可能导致
+> Kobo 变砖或数据丢失。尝试前必须完成完整备份，并确认掌握设备型号对应的救砖方法，
+> 能够恢复原厂固件和设备数据。
+
+Cloudflare Worker 可托管联网检测、升级检查、OAuth/OIDC 和同步辅助接口。Komga 继续
+负责书库同步、封面、下载和阅读进度。自托管步骤、Cloudflare 设置与本地验证命令见
+[Worker 部署指南](cf-worker/README.md)。
+
+公共兼容域名为 `kb.malpha.cc`、`koboapi.malpha.cc`、`kobo-upgrade.malpha.cc` 和
+`kobo-upgrades.malpha.cc`。[malpha.cc 固件补丁模板](cf-worker/libnickel.malpha.cc.yaml)
+默认设置为 `Enabled: no`。下表中的六组替换只改主机名，保留协议、路径和参数占位符。
+请在与设备匹配的原厂固件中核对原字符串，再核对每组替换的 UTF‑8 字节数。
+
+| 原字符串 | 替换字符串 | 两侧字节数 |
+| --- | --- | ---: |
+| `http://www.kobo.com/buildinfo.xml` | `http://kb.malpha.cc/buildinfo.xml` | 33 |
+| `http://api.ereaderupgrade.com` | `http://kobo-upgrade.malpha.cc` | 29 |
+| `http://api.ereaderupgrades.com` | `http://kobo-upgrades.malpha.cc` | 30 |
+| `https://api.ereaderupgrade.com` | `https://kobo-upgrade.malpha.cc` | 30 |
+| `https://api.ereaderupgrades.com` | `https://kobo-upgrades.malpha.cc` | 31 |
+| `https://api.kobobooks.com/1.0/UpgradeCheck/%1/%2/%3/%4/%5` | `https://koboapi.malpha.cc/1.0/UpgradeCheck/%1/%2/%3/%4/%5` | 57 |
+
+**Cloudflare 必须保留 HTTP 80。** 在区域设置中关闭 **Always Use HTTPS**，确保
+`http://kb.malpha.cc/buildinfo.xml` 或自托管域名上的对应路径直接返回 `200` 和 XML。
+为其他主机名配置 **Single Redirect** 时，排除所有 Kobo 兼容域名。

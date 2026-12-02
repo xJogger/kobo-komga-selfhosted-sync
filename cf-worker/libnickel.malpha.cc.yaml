@@ -1,0 +1,34 @@
+# CAUTION: Experimental firmware patch. An incompatible patch can brick a
+# device or cause data loss. Make a full backup and verify that you can unbrick
+# the exact device model and restore stock firmware before enabling it.
+# Inspect the strings in the matching stock libnickel.so.1.0.0 and verify the
+# target hosts, plain HTTP connectivity check, and equal UTF-8 byte lengths.
+
+connectivity_urls:
+  - Enabled: no
+  - Description: "Use the malpha.cc Kobo compatibility endpoints without changing URL paths"
+  - PatchGroup: connectivity
+
+  - FindReplaceString:
+      Find:    "http://www.kobo.com/buildinfo.xml"
+      Replace: "http://kb.malpha.cc/buildinfo.xml"
+
+  - FindReplaceString:
+      Find:    "http://api.ereaderupgrade.com"
+      Replace: "http://kobo-upgrade.malpha.cc"
+
+  - FindReplaceString:
+      Find:    "http://api.ereaderupgrades.com"
+      Replace: "http://kobo-upgrades.malpha.cc"
+
+  - FindReplaceString:
+      Find:    "https://api.ereaderupgrade.com"
+      Replace: "https://kobo-upgrade.malpha.cc"
+
+  - FindReplaceString:
+      Find:    "https://api.ereaderupgrades.com"
+      Replace: "https://kobo-upgrades.malpha.cc"
+
+  - FindReplaceString:
+      Find:    "https://api.kobobooks.com/1.0/UpgradeCheck/%1/%2/%3/%4/%5"
+      Replace: "https://koboapi.malpha.cc/1.0/UpgradeCheck/%1/%2/%3/%4/%5"
